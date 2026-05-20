@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDesignMarketSimulator2", "AppDesignMarketSimulator2\AppDesignMarketSimulator2.csproj", "{10715F06-634F-4E05-AF4C-8A03C55A7C44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDesignMarketSimulator2.Client", "AppDesignMarketSimulator2.Client\AppDesignMarketSimulator2.Client.csproj", "{598262EA-2F0C-4502-A844-FAFB9E4579D2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{10715F06-634F-4E05-AF4C-8A03C55A7C44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10715F06-634F-4E05-AF4C-8A03C55A7C44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10715F06-634F-4E05-AF4C-8A03C55A7C44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10715F06-634F-4E05-AF4C-8A03C55A7C44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{598262EA-2F0C-4502-A844-FAFB9E4579D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{598262EA-2F0C-4502-A844-FAFB9E4579D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{598262EA-2F0C-4502-A844-FAFB9E4579D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{598262EA-2F0C-4502-A844-FAFB9E4579D2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5B46F70A-ED60-455B-809F-7C3340EB35AF}
+	EndGlobalSection
+EndGlobal

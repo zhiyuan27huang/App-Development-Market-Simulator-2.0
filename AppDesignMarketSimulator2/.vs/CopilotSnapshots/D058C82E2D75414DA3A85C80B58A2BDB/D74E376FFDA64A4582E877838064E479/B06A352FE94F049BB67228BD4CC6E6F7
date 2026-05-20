@@ -1,0 +1,45 @@
+﻿using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using AppDesignMarketSimulator2.Client.Models;
+
+namespace AppDesignMarketSimulator2.Client
+{
+    internal class Program
+    {
+        static async Task Main(string[] args)
+        {
+            var builder = WebAssemblyHostBuilder.CreateDefault(args);
+
+            // Register MarketEngine as singleton so state persists across components
+            builder.Services.AddSingleton<MarketEngine>();
+
+            // Register a default IPriceProvider implementation (RandomWalkProvider)
+            // Use transient so components can request distinct instances if needed; here we provide a seeded default
+            builder.Services.AddSingleton<IPriceProvider>(sp => new RandomWalkProvider(seed:12345, drift:0.0, volatility:0.01));
+
+            // Register SimulationService as singleton
+            builder.Services.AddSingleton<SimulationService>();
+
+            await builder.Build().RunAsync();
+        }
+    }
+
+    /// <summary>
+    /// Specifies the type of an order.
+    /// </summary>
+    public enum OrderType
+    {
+        Market,
+        Limit
+    }
+
+    /// <summary>
+    /// Specifies whether an order is a buy or sell.
+    /// </summary>
+    public enum OrderSide
+    {
+        Buy,
+        Sell
+    }
+}

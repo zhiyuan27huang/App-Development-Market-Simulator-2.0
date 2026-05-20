@@ -1,0 +1,12 @@
+﻿using System;
+
+namespace AppDesignMarketSimulator2.Client
+{
+ /// <summary>
+ /// Contract for trading strategies assignable to a trader.
+ /// </summary>
+ public interface ITradingStrategy
+ {
+ // Strategy members implemented by concrete strategies.
+ }
+}

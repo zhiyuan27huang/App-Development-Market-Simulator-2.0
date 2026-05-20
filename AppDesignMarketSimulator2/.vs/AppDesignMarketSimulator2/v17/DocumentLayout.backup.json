@@ -1,0 +1,492 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\components\\traderdashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\components\\traderdashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\services\\simulationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\services\\simulationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\statisticstracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\statisticstracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|solutionrelative:appdesignmarketsimulator2\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\wwwroot\\js\\marketchartinterop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\wwwroot\\js\\marketchartinterop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\zhiyu\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\620007142\\marketChartInterop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|solutionrelative:appdesignmarketsimulator2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\components\\marketcontrols.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\components\\marketcontrols.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\components\\marketchart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\components\\marketchart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\components\\tradercreator.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\components\\tradercreator.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\marketengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\marketengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\momentumstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\momentumstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\itradingstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\itradingstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\ipriceprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\ipriceprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\randomwalkprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\randomwalkprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\trader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\trader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\portfolio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\portfolio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\stock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\stock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10715F06-634F-4E05-AF4C-8A03C55A7C44}|AppDesignMarketSimulator2\\AppDesignMarketSimulator2.csproj|solutionrelative:appdesignmarketsimulator2\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\pages\\addtrader.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\pages\\addtrader.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\movingaveragestrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\movingaveragestrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\meanreversionstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\meanreversionstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\appdesignmarketsimulator2\\appdesignmarketsimulator2.client\\models\\randomstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{598262EA-2F0C-4502-A844-FAFB9E4579D2}|AppDesignMarketSimulator2.Client\\AppDesignMarketSimulator2.Client.csproj|solutionrelative:appdesignmarketsimulator2.client\\models\\randomstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "marketChartInterop.js",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\620007142\\marketChartInterop.js",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\620007142\\marketChartInterop.js",
+              "ToolTip": "C:\\Users\\zhiyu\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\620007142\\marketChartInterop.js",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\620007142\\marketChartInterop.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-27T15:45:28.764Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MarketControls.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\MarketControls.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Components\\MarketControls.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\MarketControls.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Components\\MarketControls.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-15T13:21:48.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SimulationService.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Services\\SimulationService.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Services\\SimulationService.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Services\\SimulationService.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Services\\SimulationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T13:18:15.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\Program.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2\\Program.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\Program.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T16:21:32.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TraderCreator.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\TraderCreator.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Components\\TraderCreator.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\TraderCreator.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Components\\TraderCreator.razor",
+              "ViewState": "AgIAAJkAAAAAAAAAAIBJwHAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-15T13:23:23.786Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2\\wwwroot\\index.html",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\wwwroot\\index.html",
+              "RelativeToolTip": "AppDesignMarketSimulator2\\wwwroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-04-21T18:44:15.096Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TraderDashboard.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\TraderDashboard.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Components\\TraderDashboard.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\TraderDashboard.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Components\\TraderDashboard.razor",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABgAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-15T13:24:39.436Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StatisticsTracker.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\StatisticsTracker.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\StatisticsTracker.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\StatisticsTracker.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\StatisticsTracker.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T13:13:32.364Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "marketChartInterop.js",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\wwwroot\\js\\marketChartInterop.js",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\wwwroot\\js\\marketChartInterop.js",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\wwwroot\\js\\marketChartInterop.js",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\wwwroot\\js\\marketChartInterop.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-27T15:45:48.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "MovingAverageStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MovingAverageStrategy.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\MovingAverageStrategy.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MovingAverageStrategy.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\MovingAverageStrategy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T17:01:33.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MarketChart.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\MarketChart.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Components\\MarketChart.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Components\\MarketChart.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Components\\MarketChart.razor",
+              "ViewState": "AgIAANIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T14:30:28.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "MeanReversionStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MeanReversionStrategy.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\MeanReversionStrategy.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MeanReversionStrategy.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\MeanReversionStrategy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T17:01:45.484Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "RandomStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\RandomStrategy.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\RandomStrategy.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\RandomStrategy.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\RandomStrategy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T17:01:52.37Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Program.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Program.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Program.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Program.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAEBVwAQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T15:41:47.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Pages\\Home.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Pages\\Home.razor",
+              "ViewState": "AgIAACQAAAAAAAAAAIBJwCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T16:04:02.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MarketEngine.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MarketEngine.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\MarketEngine.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MarketEngine.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\MarketEngine.cs",
+              "ViewState": "AgIAAB0BAAAAAAAAAEBVwDIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T13:10:47.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\_Imports.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\_Imports.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\_Imports.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-15T13:40:14.819Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AddTrader.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Pages\\AddTrader.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Pages\\AddTrader.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Pages\\AddTrader.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Pages\\AddTrader.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T16:46:53.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\Components\\App.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2\\Components\\App.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2\\Components\\App.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2\\Components\\App.razor",
+              "ViewState": "AgIAABQAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T16:30:51.374Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\App.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\App.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\App.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T16:28:39.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-16T16:06:22.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MomentumStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MomentumStrategy.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\MomentumStrategy.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\MomentumStrategy.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\MomentumStrategy.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T13:07:06.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ITradingStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\ITradingStrategy.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\ITradingStrategy.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\ITradingStrategy.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\ITradingStrategy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T17:55:22.875Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IPriceProvider.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\IPriceProvider.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\IPriceProvider.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\IPriceProvider.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\IPriceProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T16:12:07.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RandomWalkProvider.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\RandomWalkProvider.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\RandomWalkProvider.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\RandomWalkProvider.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\RandomWalkProvider.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAowDoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T16:12:18.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Trader.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Trader.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\Trader.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Trader.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\Trader.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAMBUwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T17:56:04.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Portfolio.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Portfolio.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\Portfolio.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Portfolio.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\Portfolio.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAkwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T17:55:52.455Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\Order.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Order.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\Order.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAkwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T17:55:43.743Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Stock.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Stock.cs",
+              "RelativeDocumentMoniker": "AppDesignMarketSimulator2.Client\\Models\\Stock.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\AppDesignMarketSimulator2\\AppDesignMarketSimulator2.Client\\Models\\Stock.cs",
+              "RelativeToolTip": "AppDesignMarketSimulator2.Client\\Models\\Stock.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAkwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-14T17:55:30.934Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

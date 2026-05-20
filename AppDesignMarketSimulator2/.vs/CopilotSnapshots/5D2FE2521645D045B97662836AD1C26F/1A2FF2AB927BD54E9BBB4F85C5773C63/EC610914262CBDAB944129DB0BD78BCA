@@ -1,0 +1,274 @@
+﻿using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using System;
+using System.Collections.Generic;
+
+namespace AppDesignMarketSimulator2.Client
+{
+    internal class Program
+    {
+        static async Task Main(string[] args)
+        {
+            var builder = WebAssemblyHostBuilder.CreateDefault(args);
+
+            await builder.Build().RunAsync();
+        }
+    }
+
+    /// <summary>
+    /// Specifies the type of an order.
+    /// </summary>
+    public enum OrderType
+    {
+        Market,
+        Limit
+    }
+
+    /// <summary>
+    /// Specifies whether an order is a buy or sell.
+    /// </summary>
+    public enum OrderSide
+    {
+        Buy,
+        Sell
+    }
+
+    /// <summary>
+    /// Contract for trading strategies assignable to a trader.
+    /// </summary>
+    public interface ITradingStrategy
+    {
+        // Strategy members implemented by concrete strategies.
+    }
+
+    /// <summary>
+    /// Provides the next price given the current price.
+    /// </summary>
+    public interface IPriceProvider
+    {
+        /// <summary>
+        /// Computes the next price from the given current price.
+        /// </summary>
+        /// <param name="currentPrice">The current price.</param>
+        /// <returns>The next price (never negative).</returns>
+        double GetNextPrice(double currentPrice);
+    }
+
+    /// <summary>
+    /// Random walk price provider using a simple random walk with drift (geometric-style update).
+    /// Deterministic when a seed is provided.
+    /// </summary>
+    public class RandomWalkProvider : IPriceProvider
+    {
+        private readonly Random _rnd;
+        private readonly double _drift;
+        private readonly double _volatility;
+
+        /// <summary>
+        /// Initializes a new instance of <see cref="RandomWalkProvider"/>.
+        /// </summary>
+        /// <param name="seed">Seed for the pseudo-random number generator to ensure determinism.</param>
+        /// <param name="drift">The expected drift (per-step) applied to log-returns. Default is0.0.</param>
+        /// <param name="volatility">The volatility (standard deviation) applied to random shocks. Default is0.01.</param>
+        public RandomWalkProvider(int seed, double drift =0.0, double volatility =0.01)
+        {
+            _rnd = new Random(seed);
+            _drift = drift;
+            _volatility = volatility;
+        }
+
+        /// <summary>
+        /// Computes the next price using a geometric random walk with drift:
+        /// newPrice = currentPrice * exp(drift + volatility * Normal(0,1)).
+        /// Ensures the returned price is never negative.
+        /// </summary>
+        /// <param name="currentPrice">The current price (must be >=0).</param>
+        /// <returns>The next price (never negative).</returns>
+        public double GetNextPrice(double currentPrice)
+        {
+            if (double.IsNaN(currentPrice) || double.IsInfinity(currentPrice))
+                throw new ArgumentException("currentPrice must be a finite number", nameof(currentPrice));
+
+            if (currentPrice <0.0)
+                throw new ArgumentOutOfRangeException(nameof(currentPrice), "currentPrice cannot be negative");
+
+            // If price is zero, geometric update will keep it at zero. Allow small drift to create movement if desired.
+            // Generate a standard normal using Box-Muller transform
+            double u1 =1.0 - _rnd.NextDouble(); // avoid zero
+            double u2 =1.0 - _rnd.NextDouble();
+            double standardNormal = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
+
+            double logReturn = _drift + _volatility * standardNormal;
+            double nextPrice = currentPrice * Math.Exp(logReturn);
+
+            // Ensure non-negative (numerical safety)
+            if (double.IsNaN(nextPrice) || double.IsInfinity(nextPrice))
+                nextPrice =0.0;
+
+            return Math.Max(0.0, nextPrice);
+        }
+    }
+
+    /// <summary>
+    /// Represents a tradable asset.
+    /// </summary>
+    public class Stock
+    {
+        private string _symbol = string.Empty;
+        private decimal _currentPrice;
+
+        /// <summary>
+        /// Gets or sets the ticker symbol of the stock.
+        /// </summary>
+        public string Symbol
+        {
+            get => _symbol;
+            set => _symbol = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        /// <summary>
+        /// Gets or sets the current price of the stock.
+        /// </summary>
+        public decimal CurrentPrice
+        {
+            get => _currentPrice;
+            set
+            {
+                if (value <0m) throw new ArgumentOutOfRangeException(nameof(value), "Price cannot be negative.");
+                _currentPrice = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Represents a trade order.
+    /// </summary>
+    public class Order
+    {
+        private OrderType _orderType;
+        private OrderSide _side;
+        private int _quantity;
+        private decimal? _targetPrice;
+        private DateTime _timestamp;
+
+        /// <summary>
+        /// Gets or sets the type of the order (Market or Limit).
+        /// </summary>
+        public OrderType OrderType
+        {
+            get => _orderType;
+            set => _orderType = value;
+        }
+
+        /// <summary>
+        /// Gets or sets whether the order is a buy or sell.
+        /// </summary>
+        public OrderSide Side
+        {
+            get => _side;
+            set => _side = value;
+        }
+
+        /// <summary>
+        /// Gets or sets the quantity of shares for the order.
+        /// </summary>
+        public int Quantity
+        {
+            get => _quantity;
+            set
+            {
+                if (value <=0) throw new ArgumentOutOfRangeException(nameof(value), "Quantity must be positive.");
+                _quantity = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the target price for limit orders. Null for market orders.
+        /// </summary>
+        public decimal? TargetPrice
+        {
+            get => _targetPrice;
+            set
+            {
+                if (value.HasValue && value.Value <0m) throw new ArgumentOutOfRangeException(nameof(value), "Target price cannot be negative.");
+                _targetPrice = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the timestamp when the order was created.
+        /// </summary>
+        public DateTime Timestamp
+        {
+            get => _timestamp;
+            set => _timestamp = value;
+        }
+    }
+
+    /// <summary>
+    /// Tracks a user's cash balance and owned stocks with quantities.
+    /// </summary>
+    public class Portfolio
+    {
+        private decimal _cashBalance;
+        private Dictionary<Stock, int> _ownedStocks = new();
+
+        /// <summary>
+        /// Gets or sets the available cash balance in the portfolio.
+        /// </summary>
+        public decimal CashBalance
+        {
+            get => _cashBalance;
+            set
+            {
+                if (value <0m) throw new ArgumentOutOfRangeException(nameof(value), "Cash balance cannot be negative.");
+                _cashBalance = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the dictionary of owned stocks and their quantities.
+        /// </summary>
+        public Dictionary<Stock, int> OwnedStocks
+        {
+            get => _ownedStocks;
+            set => _ownedStocks = value ?? throw new ArgumentNullException(nameof(value));
+        }
+    }
+
+    /// <summary>
+    /// Represents a person/trader in the simulation.
+    /// </summary>
+    public class Trader
+    {
+        private string _name = string.Empty;
+        private Portfolio _portfolio = new Portfolio();
+        private ITradingStrategy? _strategy;
+
+        /// <summary>
+        /// Gets or sets the trader's name.
+        /// </summary>
+        public string Name
+        {
+            get => _name;
+            set => _name = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        /// <summary>
+        /// Gets or sets the trader's portfolio.
+        /// </summary>
+        public Portfolio Portfolio
+        {
+            get => _portfolio;
+            set => _portfolio = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        /// <summary>
+        /// Gets or sets the trading strategy assigned to the trader.
+        /// </summary>
+        public ITradingStrategy? Strategy
+        {
+            get => _strategy;
+            set => _strategy = value;
+        }
+    }
+}

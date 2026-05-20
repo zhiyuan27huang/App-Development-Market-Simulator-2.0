@@ -1,0 +1,151 @@
+﻿@using System
+@using System.Linq
+@using System.Collections.Generic
+@using System.Threading.Tasks
+@using AppDesignMarketSimulator2.Client.Models
+@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+
+<div class="card p-3 mb-3">
+ <h5 class="card-title">Create Trader</h5>
+
+ <div class="mb-2">
+ <label class="form-label">Name</label>
+ <input class="form-control" @bind="TraderName" />
+ </div>
+
+ <div class="mb-2">
+ <label class="form-label">Starting Balance</label>
+ <input type="number" step="0.01" class="form-control" @bind="StartingBalance" />
+ </div>
+
+ <div class="mb-3">
+ <label class="form-label">Strategy</label>
+ <select class="form-select" @bind="SelectedStrategyTypeName">
+ @foreach (var entry in AvailableStrategies)
+ {
+ <option value="@entry.TypeName">@entry.DisplayName</option>
+ }
+ </select>
+ </div>
+
+ <div class="d-flex gap-2">
+ <button class="btn btn-primary" @onclick="AddTrader">Add Trader</button>
+ <button class="btn btn-secondary" @onclick="() => ClearForm()">Clear</button>
+ </div>
+
+ @if (!string.IsNullOrEmpty(Message))
+ {
+ <div class="mt-2 alert alert-info">@Message</div>
+ }
+</div>
+
+@code {
+ private string TraderName { get; set; } = string.Empty;
+ private decimal StartingBalance { get; set; } =10000m;
+
+ private string SelectedStrategyTypeName { get; set; } = string.Empty;
+
+ private string Message { get; set; } = string.Empty;
+
+ private record StrategyEntry(string TypeName, string DisplayName, Type Type);
+
+ private List<StrategyEntry> AvailableStrategies { get; set; } = new();
+
+ protected override void OnInitialized()
+ {
+ base.OnInitialized();
+
+ // Discover concrete implementations of ITradingStrategy in the current assembly
+ var strategyType = typeof(ITradingStrategy);
+ var types = strategyType.Assembly.GetTypes()
+ .Where(t => strategyType.IsAssignableFrom(t) && t.IsClass && !t.IsAbstract)
+ .OrderBy(t => t.Name)
+ .ToList();
+
+ foreach (var t in types)
+ {
+ var display = t.Name;
+ // remove common suffix for nicer display
+ if (display.EndsWith("Strategy", StringComparison.OrdinalIgnoreCase))
+ display = display.Substring(0, display.Length - "Strategy".Length);
+
+ AvailableStrategies.Add(new StrategyEntry(t.FullName ?? t.Name, display, t));
+ }
+
+ if (AvailableStrategies.Count >0)
+ SelectedStrategyTypeName = AvailableStrategies[0].TypeName;
+ }
+
+ private async Task AddTrader()
+ {
+ Message = string.Empty;
+
+ if (string.IsNullOrWhiteSpace(TraderName))
+ {
+ Message = "Name is required.";
+ return;
+ }
+
+ if (StartingBalance <0m)
+ {
+ Message = "Starting balance must be non-negative.";
+ return;
+ }
+
+ var entry = AvailableStrategies.FirstOrDefault(e => e.TypeName == SelectedStrategyTypeName);
+ if (entry == null)
+ {
+ Message = "Selected strategy not found.";
+ return;
+ }
+
+ ITradingStrategy? strategyInstance = null;
+ try
+ {
+ // Try to create instance using parameterless constructor
+ strategyInstance = Activator.CreateInstance(entry.Type) as ITradingStrategy;
+ if (strategyInstance == null)
+ {
+ Message = $"Unable to instantiate strategy '{entry.DisplayName}'. Ensure it has a public parameterless constructor.";
+ return;
+ }
+ }
+ catch (Exception ex)
+ {
+ Message = $"Error creating strategy instance: {ex.Message}";
+ return;
+ }
+
+ // Create trader and add via SimulationService so events/persistence fire
+ var trader = new Trader
+ {
+ Name = TraderName,
+ Portfolio = new Portfolio { CashBalance = StartingBalance },
+ Strategy = strategyInstance,
+ StartingCash = StartingBalance
+ };
+
+ try
+ {
+ Simulation.AddTrader(trader);
+ Message = $"Trader '{TraderName}' added with strategy {entry.DisplayName}.";
+ ClearForm(keepMessage: true);
+ await InvokeAsync(StateHasChanged);
+ }
+ catch (Exception ex)
+ {
+ Message = $"Failed to add trader: {ex.Message}";
+ }
+ }
+
+ private void ClearForm(bool keepMessage = false)
+ {
+ TraderName = string.Empty;
+ StartingBalance =10000m;
+ if (AvailableStrategies.Count >0)
+ SelectedStrategyTypeName = AvailableStrategies[0].TypeName;
+ if (!keepMessage)
+ Message = string.Empty;
+ }
+}

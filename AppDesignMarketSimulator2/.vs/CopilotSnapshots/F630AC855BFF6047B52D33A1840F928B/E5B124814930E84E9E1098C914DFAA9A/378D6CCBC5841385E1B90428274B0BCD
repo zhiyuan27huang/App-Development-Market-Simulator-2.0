@@ -1,0 +1,20 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>AppDesignMarketSimulator2</title>
+ <link href="/bootstrap/bootstrap.min.css" rel="stylesheet" />
+ <link href="/app.css" rel="stylesheet" />
+</head>
+<body>
+ <div id="app">Loading...</div>
+
+ <!-- The Blazor WebAssembly runtime and framework files are provided by UseBlazorFrameworkFiles() on the server -->
+ <script src="_framework/blazor.webassembly.js"></script>
+ <!-- Load ApexCharts first so the interop script can use it immediately -->
+ <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+ <!-- Chart interop script served from the client project static web assets -->
+ <script src="_content/AppDesignMarketSimulator2.Client/js/marketChartInterop.js"></script>
+</body>
+</html>

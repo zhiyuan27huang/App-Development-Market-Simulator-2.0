@@ -1,0 +1,57 @@
+﻿window.marketChartInterop = (function(){
+ const charts = {};
+
+ function init(chartId, opts){
+ const title = (opts && opts.title) ? opts.title : '';
+ const maxPoints = (opts && opts.maxPoints) ? opts.maxPoints :200;
+ const series = [{ name: title || 'Price', data: [] }];
+ const annotations = { points: [] };
+ const options = {
+ chart: { id: chartId, type: 'line', animations: { enabled: true }, toolbar: { show: true }, zoom: { enabled: true } },
+ series: series,
+ xaxis: { type: 'numeric', title: { text: 'Ticks' } },
+ yaxis: { title: { text: 'Price' } },
+ title: { text: title, align: 'left' },
+ annotations: annotations,
+ responsive: [{ breakpoint:768, options: { chart: { height:260 } } }]
+ };
+ const el = document.getElementById(chartId);
+ if (!el) return;
+ const chart = new ApexCharts(el, options);
+ chart.render();
+ charts[chartId] = { chart: chart, maxPoints: maxPoints };
+ }
+
+ function addPoint(chartId, x, y){
+ const entry = charts[chartId];
+ if (!entry) return;
+ const chart = entry.chart;
+ const maxPoints = entry.maxPoints;
+ const series = chart.w.config.series[0].data;
+ // Append point
+ series.push([x, y]);
+ // Trim if exceeded
+ if (series.length > maxPoints){
+ series.shift();
+ }
+ chart.updateSeries([{ data: series }], true);
+ }
+
+ function clear(chartId){
+ const entry = charts[chartId];
+ if (!entry) return;
+ const chart = entry.chart;
+ chart.updateSeries([{ data: [] }], true);
+ chart.clearAnnotations();
+ }
+
+ function addMarker(chartId, x, y, label){
+ const entry = charts[chartId];
+ if (!entry) return;
+ const chart = entry.chart;
+ const point = { x: x, y: y, marker: { size:6 }, label: { text: label } };
+ chart.addPointAnnotation(point);
+ }
+
+ return { init, addPoint, clear, addMarker };
+})();

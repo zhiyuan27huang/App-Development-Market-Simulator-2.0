@@ -1,0 +1,107 @@
+﻿@using AppDesignMarketSimulator2.Client.Models
+@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+@using System.Linq
+@implements IDisposable
+
+<div class="card p-3">
+ <h5>Traders</h5>
+ <table class="table table-striped table-bordered">
+ <thead>
+ <tr>
+ <th>Name</th>
+ <th>Strategy</th>
+ <th>Cash</th>
+ <th>Shares Owned</th>
+ <th>Total Value</th>
+ <th>P/L</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var trader in Traders)
+ {
+ <tr>
+ <td>@trader.Name</td>
+ <td>@(trader.Strategy?.GetType().Name ?? "(None)")</td>
+ <td>@trader.Portfolio.CashBalance.ToString("C2")</td>
+ <td>
+ @foreach (var kvp in trader.Portfolio.OwnedStocks)
+ {
+ <div>@kvp.Key.Symbol: @kvp.Value</div>
+ }
+ </td>
+ <td>@GetPortfolioValue(trader).ToString("C2")</td>
+ <td class="@(GetProfitLoss(trader) >=0 ? "text-success" : "text-danger")">@GetProfitLoss(trader).ToString("C2")</td>
+ </tr>
+ }
+ </tbody>
+ </table>
+</div>
+
+@code {
+	private IEnumerable<Trader> Traders => Simulation?.Engine?.Traders ?? Enumerable.Empty<Trader>();
+
+	protected override void OnInitialized()
+	{
+		base.OnInitialized();
+		if (Simulation != null)
+		{
+			Simulation.TickProcessed += OnTickProcessed;
+			Simulation.TraderAdded += OnTraderAdded;
+			Simulation.ResetOccurred += OnResetOccurred;
+		}
+	}
+
+	private void OnTickProcessed(object? sender, EventArgs e)
+	{
+		InvokeAsync(StateHasChanged);
+	}
+
+	private void OnTraderAdded(object? sender, Trader trader)
+	{
+		InvokeAsync(StateHasChanged);
+	}
+
+	private void OnResetOccurred(object? sender, EventArgs e)
+	{
+		InvokeAsync(StateHasChanged);
+	}
+
+	private decimal GetPortfolioValue(Trader trader)
+	{
+		decimal total = trader.Portfolio.CashBalance;
+		foreach (var kvp in trader.Portfolio.OwnedStocks)
+		{
+			total += kvp.Key.CurrentPrice * kvp.Value;
+		}
+		return total;
+	}
+
+	private decimal GetProfitLoss(Trader trader)
+	{
+		// Using initial cash as baseline; if you need to use a tracker, integrate StatisticsTracker
+		// Here P/L = current portfolio value - starting cash + (starting cash absent). As we don't track initial per trader, show difference vs cash+holdings initial? We'll assume P/L is (currentValue - (cash + holdings at creation))
+		// For now, compute P/L as currentValue - trader.Portfolio.CashBalance (not ideal but placeholder).
+		decimal currentValue=GetPortfolioValue(trader);
+		decimal initialValue = trader.StartingCash;
+		return currentValue - initialValue;
+		// return GetPortfolioValue(trader) - trader.StartingCash; placeholder
+ }
+ private decimal GetProfitLossPercent(Trader trader)
+	{
+		decimal initialValue = trader.StartingCash;
+		if (initialValue == 0)
+			return 0; // Avoid division by zero; define as 0% if no initial cash
+		return GetProfitLoss(trader) / initialValue;
+	}
+
+ public void Dispose()
+ {
+ if (Simulation != null)
+ {
+ Simulation.TickProcessed -= OnTickProcessed;
+ Simulation.TraderAdded -= OnTraderAdded;
+ Simulation.ResetOccurred -= OnResetOccurred;
+ }
+ }
+}

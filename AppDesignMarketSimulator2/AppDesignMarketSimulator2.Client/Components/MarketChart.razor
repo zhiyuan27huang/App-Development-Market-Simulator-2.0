@@ -1,0 +1,212 @@
+@using AppDesignMarketSimulator2.Client.Models
+@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+@inject IJSRuntime JS
+@implements IDisposable
+
+<div class="card p-3">
+ <div class="d-flex justify-content-between align-items-center mb-2">
+ <h5 class="m-0">Market Chart - @StockSymbol</h5>
+ <div>
+ <button class="btn btn-sm btn-outline-secondary me-2" @onclick="ClearData">Clear</button>
+ </div>
+ </div>
+
+ <div id="@_chartId" style="width:100%;height:360px;"></div>
+
+ @if (!string.IsNullOrEmpty(InteropStatus))
+ {
+ <div class="mt-2 alert alert-warning">Interop: @InteropStatus</div>
+ }
+</div>
+
+@code {
+ private readonly string _chartId = "marketChart_" + Guid.NewGuid().ToString("N");
+ private int _tickCounter =0;
+ private bool _chartInitialized = false;
+ private string InteropStatus = string.Empty;
+
+ private string StockSymbol => Simulation?.Engine?.Stocks?.FirstOrDefault()?.Symbol ?? "-";
+
+ protected override void OnInitialized()
+ {
+ // Subscribe to simulation events (safe during prerender)
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted += Engine_TradeExecuted;
+ Simulation.ResetOccurred += Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed += Simulation_TickProcessed;
+ }
+
+ protected override async Task OnAfterRenderAsync(bool firstRender)
+ {
+ if (firstRender && !_chartInitialized)
+ {
+ try
+ {
+ // Initialize JS interop only on the client after first render
+ await EnsureInteropLoadedAsync();
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.init", _chartId, new { title = StockSymbol, maxPoints =200 });
+ _chartInitialized = true;
+ InteropStatus = "initialized";
+ }
+ catch (Exception ex)
+ {
+ InteropStatus = "init failed: " + ex.Message;
+ }
+ await InvokeAsync(StateHasChanged);
+ }
+ catch (InvalidOperationException)
+ {
+ // Occurs during server prerendering when JS interop is not available. Skip initialization; it will run after client connects.
+ InteropStatus = "prerender - will init on client"
+ ;
+ }
+ catch (Exception ex)
+ {
+ InteropStatus = "interop load error: " + ex.Message;
+ await InvokeAsync(StateHasChanged);
+ }
+ }
+ }
+
+ private void Simulation_TickProcessed(object? sender, EventArgs e)
+ {
+ _ = AppendCurrentPricePointAsync();
+ }
+
+ private void Engine_TradeExecuted(object? sender, TradeExecutedEventArgs e)
+ {
+ _ = AppendPriceAsync(e.ExecutedPrice);
+ }
+
+ private Task AppendCurrentPricePointAsync()
+ {
+ var stock = Simulation?.Engine?.Stocks?.FirstOrDefault();
+ if (stock == null) return Task.CompletedTask;
+ return AppendPriceAsync(stock.CurrentPrice);
+ }
+
+ private async Task AppendPriceAsync(decimal priceDecimal)
+ {
+ _tickCounter++;
+ double price = (double)priceDecimal;
+ if (_chartInitialized)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.addPoint", _chartId, _tickCounter, price);
+ }
+ catch (Exception ex)
+ {
+ InteropStatus = "addPoint error: " + ex.Message;
+ await InvokeAsync(StateHasChanged);
+ }
+ }
+ }
+
+ private async Task ClearData()
+ {
+ _tickCounter =0;
+ if (_chartInitialized)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.clear", _chartId);
+ InteropStatus = "cleared";
+ await InvokeAsync(StateHasChanged);
+ }
+ catch (Exception ex)
+ {
+ InteropStatus = "clear error: " + ex.Message;
+ await InvokeAsync(StateHasChanged);
+ }
+ }
+ }
+
+ private void Simulation_ResetOccurred(object? sender, EventArgs e)
+ {
+ _ = ClearData();
+ }
+
+ private async Task EnsureInteropLoadedAsync()
+ {
+ // Attempt to dynamically load apexcharts + interop script if not already present on client
+ try
+ {
+ var ready = false;
+ try
+ {
+ ready = await JS.InvokeAsync<bool>("eval", "!!window.marketChartInterop");
+ }
+ catch
+ {
+ ready = false;
+ }
+
+ if (!ready)
+ {
+ // Try loading ApexCharts and interop from the client static web assets path first
+ string inject = "(function(){ if(!window._marketChartInteropLoading){ window._marketChartInteropLoading=true; var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/apexcharts'; s.onload=function(){ var t=document.createElement('script'); t.src='/_content/AppDesignMarketSimulator2.Client/js/marketChartInterop.js'; t.onload=function(){ window._marketChartInteropLoaded=true; }; document.head.appendChild(t); }; document.head.appendChild(s);} })()";
+
+ try
+ {
+ await JS.InvokeVoidAsync("eval", inject);
+ }
+ catch
+ {
+ // if eval is restricted, try a simpler injection using DOM methods
+ try
+ {
+ await JS.InvokeVoidAsync("(function(){ var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/apexcharts'; document.head.appendChild(s); var t=document.createElement('script'); t.src='/_content/AppDesignMarketSimulator2.Client/js/marketChartInterop.js'; document.head.appendChild(t); })");
+ }
+ catch
+ {
+ // ignore
+ }
+ }
+
+ // poll briefly for the interop to become available
+ for (int i =0; i <50; i++)
+ {
+ try
+ {
+ var ok = await JS.InvokeAsync<bool>("eval", "!!window.marketChartInterop");
+ if (ok)
+ {
+ InteropStatus = "interop ready";
+ await InvokeAsync(StateHasChanged);
+ return;
+ }
+ }
+ catch
+ {
+ // ignore
+ }
+ await Task.Delay(100);
+ }
+
+ InteropStatus = "interop not found after injection";
+ await InvokeAsync(StateHasChanged);
+ }
+ }
+ catch (Exception ex)
+ {
+ InteropStatus = "EnsureInteropLoadedAsync failed: " + ex.Message;
+ await InvokeAsync(StateHasChanged);
+ }
+ }
+
+ public void Dispose()
+ {
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted -= Engine_TradeExecuted;
+ Simulation.ResetOccurred -= Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed -= Simulation_TickProcessed;
+ }
+}

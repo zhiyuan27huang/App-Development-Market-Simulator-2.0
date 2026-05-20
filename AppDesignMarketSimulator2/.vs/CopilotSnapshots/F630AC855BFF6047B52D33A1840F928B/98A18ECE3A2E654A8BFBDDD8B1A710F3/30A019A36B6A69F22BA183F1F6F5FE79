@@ -1,0 +1,175 @@
+﻿@using AppDesignMarketSimulator2.Client.Models
+@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+@inject IJSRuntime JS
+@implements IDisposable
+@rendermode InteractiveServer
+
+<div class="card p-3">
+ <div class="d-flex justify-content-between align-items-center mb-2">
+ <h5 class="m-0">Market Chart - @StockSymbol</h5>
+ <div>
+ <button class="btn btn-sm btn-outline-secondary me-2" @onclick="ClearData">Clear</button>
+ </div>
+ </div>
+
+ <div id="@_chartId" style="width:100%;height:360px;"></div>
+</div>
+
+@code {
+ private readonly string _chartId = "marketChart_" + Guid.NewGuid().ToString("N");
+ private int _tickCounter =0;
+ private bool _chartInitialized = false;
+
+ private string StockSymbol => Simulation?.Engine?.Stocks?.FirstOrDefault()?.Symbol ?? "-";
+
+ protected override void OnInitialized()
+ {
+ // Subscribe to simulation events (safe during prerender)
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted += Engine_TradeExecuted;
+ Simulation.ResetOccurred += Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed += Simulation_TickProcessed;
+ }
+
+ protected override async Task OnAfterRenderAsync(bool firstRender)
+ {
+ // Attempt initialization until chart is initialized. This ensures initialization runs after
+ // server prerender (when JS isn't available) and again when the client connects.
+ if (!_chartInitialized)
+ {
+ try
+ {
+ // Initialize JS interop only on the client after JS is available
+ await EnsureInteropLoadedAsync();
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.init", _chartId, new { title = StockSymbol });
+ _chartInitialized = true;
+ }
+ catch
+ {
+ // swallow any JS interop errors so we don't break the circuit
+ }
+ }
+ catch
+ {
+ // swallow — initialization will be retried on the next render
+ }
+ }
+ }
+
+ private void Simulation_TickProcessed(object? sender, EventArgs e)
+ {
+ AppendCurrentPricePoint();
+ }
+
+ private void Engine_TradeExecuted(object? sender, TradeExecutedEventArgs e)
+ {
+ AppendPrice(e.ExecutedPrice);
+ }
+
+ private void AppendCurrentPricePoint()
+ {
+ var stock = Simulation?.Engine?.Stocks?.FirstOrDefault();
+ if (stock == null) return;
+ AppendPrice(stock.CurrentPrice);
+ }
+
+ private void AppendPrice(decimal priceDecimal)
+ {
+ _tickCounter++;
+ double price = (double)priceDecimal;
+ if (_chartInitialized)
+ {
+ _ = SafeInvokeVoidAsync("marketChartInterop.addPoint", _chartId, _tickCounter, price);
+ }
+ }
+
+ private void ClearData()
+ {
+ _tickCounter =0;
+ if (_chartInitialized)
+ {
+ _ = SafeInvokeVoidAsync("marketChartInterop.clear", _chartId);
+ }
+ }
+
+ private void Simulation_ResetOccurred(object? sender, EventArgs e)
+ {
+ ClearData();
+ }
+
+ private async Task EnsureInteropLoadedAsync()
+ {
+ // Attempt to dynamically load apexcharts + interop script if not already present on client
+ try
+ {
+ bool loaded = false;
+ try
+ {
+ loaded = await JS.InvokeAsync<bool>("eval", "window._marketChartInteropLoaded === true");
+ }
+ catch
+ {
+ // eval may be disallowed in some environments — treat as not loaded
+ loaded = false;
+ }
+
+ if (!loaded)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync("(function(){ if(!window._marketChartInteropLoading){ window._marketChartInteropLoading=true; var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/apexcharts'; s.onload=function(){ var t=document.createElement('script'); t.src='/js/marketChartInterop.js'; t.onload=function(){ window._marketChartInteropLoaded=true; }; document.head.appendChild(t); }; document.head.appendChild(s;} )");
+ // wait briefly for interop to load
+ for (int i =0; i <50; i++)
+ {
+ bool ready = false;
+ try
+ {
+ ready = await JS.InvokeAsync<bool>("eval", "!!window.marketChartInterop");
+ }
+ catch
+ {
+ ready = false;
+ }
+ if (ready) return;
+ await Task.Delay(100);
+ }
+ }
+ }
+ catch
+ {
+ // swallow all exceptions — initialization will be retried on next render
+ }
+ }
+ catch
+ {
+ // swallow — initialization will be retried on the next render
+ }
+ }
+
+ private async Task SafeInvokeVoidAsync(string identifier, params object[] args)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync(identifier, args);
+ }
+ catch
+ {
+ // swallow JS exceptions to avoid breaking the Blazor circuit
+ }
+ }
+
+ public void Dispose()
+ {
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted -= Engine_TradeExecuted;
+ Simulation.ResetOccurred -= Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed -= Simulation_TickProcessed;
+ }
+}

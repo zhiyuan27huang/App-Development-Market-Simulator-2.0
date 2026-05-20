@@ -1,0 +1,160 @@
+﻿@using AppDesignMarketSimulator2.Client.Models
+@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+@inject IJSRuntime JS
+@implements IDisposable
+
+<div class="card p-3">
+ <div class="d-flex justify-content-between align-items-center mb-2">
+ <h5 class="m-0">Market Chart - @StockSymbol</h5>
+ <div>
+ <button class="btn btn-sm btn-outline-secondary me-2" @onclick="ClearData">Clear</button>
+ </div>
+ </div>
+
+ <div id="@_chartId" style="width:100%;height:360px;"></div>
+</div>
+
+@code {
+ [Parameter]
+ public Stock? Stock { get; set; }
+
+ private readonly string _chartId = "marketChart_" + Guid.NewGuid().ToString("N");
+ private int _tickCounter =0;
+ private bool _chartInitialized = false;
+
+ private string StockSymbol => (Stock ?? Simulation?.Engine?.Stocks?.FirstOrDefault())?.Symbol ?? "-";
+
+ protected override void OnInitialized()
+ {
+ // Subscribe to simulation events (safe during prerender)
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted += Engine_TradeExecuted;
+ Simulation.ResetOccurred += Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed += Simulation_TickProcessed;
+ }
+
+ protected override async Task OnAfterRenderAsync(bool firstRender)
+ {
+ if (!_chartInitialized)
+ {
+ try
+ {
+ await EnsureInteropLoadedAsync();
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.init", _chartId, new { title = StockSymbol, maxPoints =200 });
+ _chartInitialized = true;
+ }
+ catch
+ {
+ }
+ }
+ catch
+ {
+ }
+ }
+ }
+
+ private void Simulation_TickProcessed(object? sender, EventArgs e)
+ {
+ _ = AppendCurrentPricePointAsync();
+ }
+
+ private void Engine_TradeExecuted(object? sender, TradeExecutedEventArgs e)
+ {
+ // Only draw trader marks for this stock
+ if (Stock == null)
+ {
+ _ = AppendPriceAsync(e.Stock.CurrentPrice);
+ _ = JS.InvokeVoidAsync("marketChartInterop.addMarker", _chartId, _tickCounter, (double)e.ExecutedPrice, e.Trader.Name);
+ }
+ else if (e.Stock == Stock)
+ {
+ _ = AppendPriceAsync(e.ExecutedPrice);
+ _ = JS.InvokeVoidAsync("marketChartInterop.addMarker", _chartId, _tickCounter, (double)e.ExecutedPrice, e.Trader.Name);
+ }
+ }
+
+ private Task AppendCurrentPricePointAsync()
+ {
+ var stock = Stock ?? Simulation?.Engine?.Stocks?.FirstOrDefault();
+ if (stock == null) return Task.CompletedTask;
+ return AppendPriceAsync(stock.CurrentPrice);
+ }
+
+ private async Task AppendPriceAsync(decimal priceDecimal)
+ {
+ _tickCounter++;
+ double price = (double)priceDecimal;
+ if (_chartInitialized)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.addPoint", _chartId, _tickCounter, price);
+ }
+ catch
+ {
+ }
+ }
+ }
+
+ private async Task ClearData()
+ {
+ _tickCounter =0;
+ if (_chartInitialized)
+ {
+ try
+ {
+ await JS.InvokeVoidAsync("marketChartInterop.clear", _chartId);
+ }
+ catch
+ {
+ }
+ }
+ }
+
+ private void Simulation_ResetOccurred(object? sender, EventArgs e)
+ {
+ _ = ClearData();
+ }
+
+ private async Task EnsureInteropLoadedAsync()
+ {
+ try
+ {
+ var loaded = await JS.InvokeAsync<bool>("eval", "!!window.marketChartInterop");
+ if (!loaded)
+ {
+ await JS.InvokeVoidAsync("eval", "(function(){ if(!window._marketChartInteropLoading){ window._marketChartInteropLoading=true; var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/apexcharts'; s.onload=function(){ var t=document.createElement('script'); t.src='/_content/AppDesignMarketSimulator2.Client/js/marketChartInterop.js'; t.onload=function(){ window._marketChartInteropLoaded=true; }; document.head.appendChild(t); }; document.head.appendChild(s);} })()");
+ for (int i =0; i <30; i++)
+ {
+ try
+ {
+ var ready = await JS.InvokeAsync<bool>("eval", "!!window.marketChartInterop");
+ if (ready) return;
+ }
+ catch
+ {
+ }
+ await Task.Delay(100);
+ }
+ }
+ }
+ catch
+ {
+ }
+ }
+
+ public void Dispose()
+ {
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted -= Engine_TradeExecuted;
+ Simulation.ResetOccurred -= Simulation_ResetOccurred;
+ }
+ Simulation.TickProcessed -= Simulation_TickProcessed;
+ }
+}

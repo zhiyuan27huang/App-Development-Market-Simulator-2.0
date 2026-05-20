@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>AppDesignMarketSimulator2</title>
+ <link href="/bootstrap/bootstrap.min.css" rel="stylesheet" />
+ <link href="/app.css" rel="stylesheet" />
+</head>
+<body>
+ <div id="app">Loading...</div>
+
+ <!-- The Blazor WebAssembly runtime and framework files are provided by UseBlazorFrameworkFiles() on the server -->
+ <script src="_framework/blazor.webassembly.js"></script>
+ <!-- Chart interop script - the MarketChart component may also dynamically load this, but include it here so it's available immediately -->
+ <script src="/js/marketChartInterop.js"></script>
+</body>
+</html>

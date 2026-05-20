@@ -1,0 +1,33 @@
+﻿@page "/"
+@using AppDesignMarketSimulator2.Client.Components
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <TraderCreator />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <TraderDashboard />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <!-- Chart wrapper limits height so the chart doesn't take the whole screen -->
+                <div class="chart-wrapper" style="max-height:350px;">
+                    <MarketChart />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

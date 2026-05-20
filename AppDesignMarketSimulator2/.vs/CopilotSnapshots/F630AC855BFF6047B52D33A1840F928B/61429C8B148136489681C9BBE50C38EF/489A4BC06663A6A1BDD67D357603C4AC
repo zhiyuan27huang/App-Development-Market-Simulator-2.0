@@ -1,0 +1,77 @@
+﻿@using AppDesignMarketSimulator2.Client.Services
+@inject SimulationService Simulation
+@using AppDesignMarketSimulator2.Client
+@rendermode InteractiveServer
+@implements IDisposable
+
+<div class="d-flex align-items-center gap-2">
+ <button class="btn btn-secondary" @onclick="OnStep">Step one Tick</button>
+ <button class="btn btn-success" @onclick="OnStart">Start</button>
+ <button class="btn btn-danger" @onclick="OnStop">Stop</button>
+ <button class="btn btn-warning" @onclick="OnReset">Reset</button>
+
+ <div class="ms-3">
+ <div><strong>Tick:</strong> @TickCount</div>
+ <div><strong>Current Market Price:</strong> @CurrentPriceDisplay</div>
+ </div>
+</div>
+
+@code {
+ private int TickCount => Simulation?.TickCount ??0;
+ private string CurrentPriceDisplay => GetCurrentMarketPrice();
+
+ protected override void OnInitialized()
+ {
+ // Subscribe to engine events to update UI in real-time
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted += Engine_TradeExecuted;
+ }
+ }
+
+ private void Engine_TradeExecuted(object? sender, TradeExecutedEventArgs e)
+ {
+ // Trigger UI refresh on trade events
+ InvokeAsync(StateHasChanged);
+ }
+
+ private void OnStep()
+ {
+ Simulation?.Tick();
+ InvokeAsync(StateHasChanged);
+ }
+
+ private void OnStart()
+ {
+ Simulation?.Start();
+ }
+
+ private void OnStop()
+ {
+ Simulation?.Stop();
+ }
+
+ private void OnReset()
+ {
+ Simulation?.Reset();
+ StateHasChanged();
+ }
+
+ private string GetCurrentMarketPrice()
+ {
+ if (Simulation?.Engine?.Stocks == null || Simulation.Engine.Stocks.Count ==0)
+ return "N/A";
+
+ // Show average market price across all stocks, or the first stock's price
+ var first = Simulation.Engine.Stocks[0];
+ return first.CurrentPrice.ToString("F2");
+ }
+
+ public void Dispose()
+ {
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted -= Engine_TradeExecuted;
+ }
+ }
+}

@@ -1,0 +1,94 @@
+﻿using System;
+
+namespace AppDesignMarketSimulator2.Client
+{
+ /// <summary>
+ /// Wrapper service that holds the MarketEngine and provides control methods for the simulation.
+ /// </summary>
+ public class SimulationService : IDisposable
+ {
+ private readonly MarketEngine _engine;
+ private System.Timers.Timer? _timer;
+ private readonly IPriceProvider _defaultProvider;
+ private bool _running;
+
+ /// <summary>
+ /// Gets the underlying market engine instance.
+ /// </summary>
+ public MarketEngine Engine => _engine;
+
+ /// <summary>
+ /// Initializes a new instance of <see cref="SimulationService"/>.
+ /// </summary>
+ /// <param name="engine">The market engine singleton.</param>
+ /// <param name="defaultProvider">A default price provider to use if needed.</param>
+ public SimulationService(MarketEngine engine, IPriceProvider defaultProvider)
+ {
+ _engine = engine ?? throw new ArgumentNullException(nameof(engine));
+ _defaultProvider = defaultProvider ?? throw new ArgumentNullException(nameof(defaultProvider));
+ }
+
+ /// <summary>
+ /// Starts the simulation loop with the specified tick interval in milliseconds.
+ /// </summary>
+ /// <param name="intervalMs">Interval in milliseconds between ticks. Default is1000 ms.</param>
+ public void Start(int intervalMs =1000)
+ {
+ if (_running) return;
+ _timer = new System.Timers.Timer(intervalMs);
+ _timer.Elapsed += OnTimerElapsed;
+ _timer.AutoReset = true;
+ _timer.Start();
+ _running = true;
+ }
+
+ private void OnTimerElapsed(object? sender, System.Timers.ElapsedEventArgs e)
+ {
+ try
+ {
+ Tick();
+ }
+ catch
+ {
+ // swallow to avoid timer termination
+ }
+ }
+
+ /// <summary>
+ /// Stops the simulation loop.
+ /// </summary>
+ public void Stop()
+ {
+ if (!_running) return;
+ _timer?.Stop();
+ _timer?.Dispose();
+ _timer = null;
+ _running = false;
+ }
+
+ /// <summary>
+ /// Advances the simulation by a single tick.
+ /// </summary>
+ public void Tick()
+ {
+ _engine.ProcessTick();
+ }
+
+ /// <summary>
+ /// Resets the simulation state: stops the loop and clears traders and stocks.
+ /// Note: this is a simple reset that clears registered traders and stocks. Any additional state
+ /// held elsewhere (e.g. private engine dictionaries) may remain until a full engine re-initialization is performed.
+ /// </summary>
+ public void Reset()
+ {
+ Stop();
+ _engine.Traders.Clear();
+ _engine.Stocks.Clear();
+ }
+
+ public void Dispose()
+ {
+ Stop();
+ }
+ }
+}

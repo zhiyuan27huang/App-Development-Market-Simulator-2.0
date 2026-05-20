@@ -1,0 +1,6 @@
+﻿@page "/"
+
+@page "/"
+<MarketControls />
+<MarketChart />
+<TraderDashboard />

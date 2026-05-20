@@ -1,0 +1,7 @@
+﻿@page "/"
+@using AppDesignMarketSimulator2.Client.Components
+
+<TraderCreator />
+<MarketControls />
+<MarketChart />
+<TraderDashboard />

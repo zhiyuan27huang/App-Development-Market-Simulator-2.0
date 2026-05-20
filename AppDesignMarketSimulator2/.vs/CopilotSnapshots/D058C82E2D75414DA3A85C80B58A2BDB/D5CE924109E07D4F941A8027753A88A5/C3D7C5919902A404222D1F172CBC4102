@@ -1,0 +1,82 @@
+﻿@inject SimulationService Simulation
+@using System.Linq
+@implements IDisposable
+
+<div class="card p-3">
+ <h5>Traders</h5>
+ <table class="table table-striped table-bordered">
+ <thead>
+ <tr>
+ <th>Name</th>
+ <th>Strategy</th>
+ <th>Cash</th>
+ <th>Shares Owned</th>
+ <th>Total Value</th>
+ <th>P/L</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var trader in Traders)
+ {
+ <tr>
+ <td>@trader.Name</td>
+ <td>@(trader.Strategy?.GetType().Name ?? "(None)")</td>
+ <td>@trader.Portfolio.CashBalance.ToString("C2")</td>
+ <td>
+ @foreach (var kvp in trader.Portfolio.OwnedStocks)
+ {
+ <div>@kvp.Key.Symbol: @kvp.Value</div>
+ }
+ </td>
+ <td>@GetPortfolioValue(trader).ToString("C2")</td>
+ <td class="@(GetProfitLoss(trader) >=0 ? "text-success" : "text-danger")">@GetProfitLoss(trader).ToString("C2")</td>
+ </tr>
+ }
+ </tbody>
+ </table>
+</div>
+
+@code {
+ private IEnumerable<Trader> Traders => Simulation?.Engine?.Traders ?? Enumerable.Empty<Trader>();
+
+ protected override void OnInitialized()
+ {
+ base.OnInitialized();
+ if (Simulation != null)
+ {
+ Simulation.TickProcessed += OnTickProcessed;
+ }
+ }
+
+ private void OnTickProcessed(object? sender, EventArgs e)
+ {
+ InvokeAsync(StateHasChanged);
+ }
+
+ private decimal GetPortfolioValue(Trader trader)
+ {
+ decimal total = trader.Portfolio.CashBalance;
+ foreach (var kvp in trader.Portfolio.OwnedStocks)
+ {
+ total += kvp.Key.CurrentPrice * kvp.Value;
+ }
+ return total;
+ }
+
+ private decimal GetProfitLoss(Trader trader)
+ {
+ // Using initial cash as baseline; if you need to use a tracker, integrate StatisticsTracker
+ // Here P/L = current portfolio value - starting cash + (starting cash absent). As we don't track initial per trader, show difference vs cash+holdings initial? We'll assume P/L is (currentValue - (cash + holdings at creation))
+ // For now, compute P/L as currentValue - (trader.Portfolio.CashBalance +0) which will be0; better to integrate StatisticsTracker for accurate P/L.
+ // Simpler approach: show net change since zero baseline (current value) — not ideal but placeholder.
+ return GetPortfolioValue(trader) - trader.Portfolio.CashBalance; // placeholder
+ }
+
+ public void Dispose()
+ {
+ if (Simulation != null)
+ {
+ Simulation.TickProcessed -= OnTickProcessed;
+ }
+ }
+}

@@ -1,0 +1,108 @@
+﻿@using BlazorApexCharts
+@using AppDesignMarketSimulator2.Client.Models
+@inject SimulationService Simulation
+@implements IDisposable
+
+<div class="card p-3">
+ <div class="d-flex justify-content-between align-items-center mb-2">
+ <h5 class="m-0">Market Chart - @StockSymbol</h5>
+ <div>
+ <button class="btn btn-sm btn-outline-secondary me-2" @onclick="ClearData">Clear</button>
+ </div>
+ </div>
+
+ <ApexChart TItem="ChartPoint" Type="ChartType.Line" Height="320" Width="100%" @ref="_chart" Options="_options" Series="_series"/>
+</div>
+
+@code {
+ // Simple POCO used for chart points (x = tick index, y = price)
+ private record ChartPoint(int X, double Y);
+
+ private ApexChart<ChartPoint>? _chart;
+ private ApexChartOptions<ChartPoint> _options = new()
+ {
+ Chart = new ApexChartOptionsChart { Animations = new ApexChartOptionsAnimations { Enabled = true }, Toolbar = new ApexChartOptionsToolbar { Show = true } },
+ Xaxis = new ApexChartOptionsXAxis { Title = new ApexChartOptionsTitle { Text = "Ticks" } },
+ Yaxis = new ApexChartOptionsYAxis { Title = new ApexChartOptionsTitle { Text = "Price" } },
+ Responsive = new[] { new ApexResponsive { Breakpoint =768, Options = new ApexChartOptions { Chart = new ApexChartOptionsChart { Height =260 } } } }
+ };
+
+ private ApexSeries<ChartPoint>[] _series = Array.Empty<ApexSeries<ChartPoint>>();
+
+ private List<ChartPoint> _points = new();
+ private int _tickCounter =0;
+
+ private string StockSymbol => Simulation?.Engine?.Stocks?.FirstOrDefault()?.Symbol ?? "-";
+
+ protected override void OnInitialized()
+ {
+ base.OnInitialized();
+
+ // Initialize the series
+ _series = new[] { new ApexSeries<ChartPoint> { Name = StockSymbol, Data = _points } };
+
+ if (Simulation?.Engine != null)
+ {
+ // Subscribe to trade executed events to update chart in real-time
+ Simulation.Engine.TradeExecuted += Engine_TradeExecuted;
+ // Also clear when simulation resets
+ Simulation.ResetOccurred += Simulation_ResetOccurred;
+ }
+
+ // Also when ticks processed, we might want to append price even if no trade executed
+ Simulation.TickProcessed += Simulation_TickProcessed;
+ }
+
+ private void Simulation_TickProcessed(object? sender, EventArgs e)
+ {
+ // On each tick, record the first stock's price
+ AppendCurrentPricePoint();
+ }
+
+ private void Engine_TradeExecuted(object? sender, TradeExecutedEventArgs e)
+ {
+ // Use executed price as latest price point
+ AppendPrice(e.ExecutedPrice);
+ }
+
+ private void AppendCurrentPricePoint()
+ {
+ var stock = Simulation?.Engine?.Stocks?.FirstOrDefault();
+ if (stock == null) return;
+ AppendPrice(stock.CurrentPrice);
+ }
+
+ private void AppendPrice(decimal priceDecimal)
+ {
+ double price = (double)priceDecimal;
+ _tickCounter++;
+ var point = new ChartPoint(_tickCounter, price);
+ _points.Add(point);
+ // Update series reference to trigger re-render
+ _series = new[] { new ApexSeries<ChartPoint> { Name = StockSymbol, Data = _points } };
+ InvokeAsync(StateHasChanged);
+ }
+
+ private void ClearData()
+ {
+ _points.Clear();
+ _tickCounter =0;
+ _series = new[] { new ApexSeries<ChartPoint> { Name = StockSymbol, Data = _points } };
+ InvokeAsync(StateHasChanged);
+ }
+
+ private void Simulation_ResetOccurred(object? sender, EventArgs e)
+ {
+ ClearData();
+ }
+
+ public void Dispose()
+ {
+ if (Simulation?.Engine != null)
+ {
+ Simulation.Engine.TradeExecuted -= Engine_TradeExecuted;
+ }
+ Simulation.TickProcessed -= Simulation_TickProcessed;
+ Simulation.ResetOccurred -= Simulation_ResetOccurred;
+ }
+}
